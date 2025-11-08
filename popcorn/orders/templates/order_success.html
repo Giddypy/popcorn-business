@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+  <h2>Thanks, {{ order.customer_name }}!</h2>
+  <p>Your order #{{ order.id }} at <strong>{{ order.branch.name }}</strong> has been placed.</p>
+  <p>We will contact you at <strong>{{ order.phone_number }}</strong> regarding delivery.</p>
+  <a class="btn btn-dark mt-3" href="{% url 'home' %}">Back to Home</a>
+</div>
+{% endblock %}

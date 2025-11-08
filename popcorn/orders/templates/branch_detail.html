@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<!-- Include AOS for smooth scroll animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<style>
+  .branch-info {
+    background: linear-gradient(135deg, #fefefe, #f9fafb);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .branch-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  }
+
+  form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.4s ease-in-out;
+  }
+
+  form:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  label {
+    font-weight: 600;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+
+  input, select, textarea {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 8px rgba(25,135,84,0.3);
+    transform: scale(1.02);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #198754, #20c997);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #157347, #17a589);
+    transform: translateY(-2px);
+  }
+
+  h2, h4 {
+    font-weight: 700;
+    color: #222;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="container mt-4" data-aos="fade-up">
+  <div class="branch-info" data-aos="zoom-in" data-aos-delay="100">
+    <h2>{{ branch.name }}</h2>
+    <p>{{ branch.address }}</p>
+    <p><strong>Branch phone:</strong> {{ branch.phone }}</p>
+  </div>
+
+  <h4 class="mt-4 mb-3 text-center" data-aos="fade-right">Place Your Order 🍿</h4>
+
+  <form method="post" novalidate data-aos="fade-up" data-aos-delay="200">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.branch }}  {# hidden field #}
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="id_customer_name" class="form-label">Your Name</label>
+        {{ form.customer_name|add_class:"form-control" }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="id_phone_number" class="form-label">Phone Number</label>
+        {{ form.phone_number|add_class:"form-control" }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="id_shipping_address" class="form-label">Delivery Address</label>
+      {{ form.shipping_address|add_class:"form-control" }}
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="id_popcorn_type" class="form-label">Popcorn Type</label>
+        {{ form.popcorn_type|add_class:"form-select" }}
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="id_quantity" class="form-label">Quantity</label>
+        {{ form.quantity|add_class:"form-control" }}
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="id_price_total" class="form-label">Total Price (₦)</label>
+        {{ form.price_total|add_class:"form-control" }}
+        <small class="form-text text-muted">Ensure the price matches your order.</small>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="id_note" class="form-label">Note (Optional)</label>
+      {{ form.note|add_class:"form-control" }}
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary px-5" type="submit">Send Order</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+</script>
+{% endblock %}
